@@ -1,5 +1,5 @@
 const { describe, test, expect } = require('@jest/globals');
-const { LinkedList, Node } = require('/src/linked-list.js');
+const LinkedList = require('/src/linked-list.js');
 
 
 describe('Linked List Tests', () => {
@@ -30,6 +30,13 @@ describe('Linked List Tests', () => {
         expect(ll.head()).toBe(1);
         expect(ll.tail()).toBe(5);
         expect(ll.size()).toBe(5);
+    });
+    test('Cast Linked List into Array', () => {
+        const ll  = new LinkedList();
+        ll.append(1);
+        ll.append(2);
+        ll.append(3);
+        expect(ll.toArray()).toStrictEqual([1,2,3]);
     });
     test('Return Value at Index Position', () => {
        const ll = LinkedList.fromArray(['a','b','c','d','e','f','g','h']);

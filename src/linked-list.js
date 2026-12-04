@@ -26,6 +26,17 @@ class LinkedList {
         return ll;
     }
 
+    toArray() {
+        let retArr = [];
+        let current = this.#headGate;
+
+        for (let i = 0; i < this.#size; i++) {
+            current = current.next;
+            retArr.push(current.value);
+        }
+        return retArr;
+    }
+
     head() {
         return this.#headGate.next.value;
     }
@@ -222,4 +233,4 @@ class LinkedList {
 
 }
 
-module.exports = { LinkedList, Node };
+module.exports = LinkedList;
