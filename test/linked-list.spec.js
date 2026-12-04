@@ -45,12 +45,22 @@ describe('Linked List Tests', () => {
         expect(ll.at(-8)).toBe('a');
         expect(ll.at(-9)).toBeUndefined();
     });
+    test('Pop from Size 1 List', () => {
+        const ll = new LinkedList();
+        ll.append('Bob');
+        expect(ll.pop()).toBe('Bob');
+    });
     test('Pop Test', () => {
         const ll = LinkedList.fromArray([1,2,3]);
         expect(ll.pop()).toBe(1);
         expect(ll.pop()).toBe(2);
         expect(ll.pop()).toBe(3);
         expect(ll.size()).toBe(0);
+    });
+    test('Pop Tail from Size 1 List', () => {
+        const ll = new LinkedList();
+        ll.append('Bob');
+        expect(ll.popTail()).toBe('Bob');
     });
     test('Pop Tail Test', () => {
         const ll = LinkedList.fromArray([3,2,1]);
@@ -62,6 +72,10 @@ describe('Linked List Tests', () => {
     test('Pop from Empty List', () => {
         const ll = new LinkedList();
         expect(ll.pop()).toBeUndefined();
+    });
+    test('Pop Tail from Empty List', () => {
+        const ll = new LinkedList();
+        expect(ll.popTail()).toBeUndefined();
     });
     test('Contains Test', () => {
         const ll = LinkedList.fromArray(['Pi', 3.14, 159n, true]);
@@ -81,42 +95,48 @@ describe('Linked List Tests', () => {
             '( Pi ) <> ( 3.14 ) <> ( 159 ) <> ( true )'
         );
     });
-    test.skip('Insert Test', () => {
+    test('Insert Test', () => {
         const ll = LinkedList.fromArray(['a','b','c','d','h','i','j','k']);
         ll.insertAt(4, 'e', 'f', 'g');
         expect(ll.at(5)).toBe('f');
         expect(ll.at(10)).toBe('k');
     });
-    test.skip('Insert at End', () => {
+    test('Insert at End', () => {
         const ll = LinkedList.fromArray(['a','b','c','d']);
         ll.insertAt(4, 'e', 'f', 'g');
         expect(ll.at(6)).toBe('g');
     });
-    test.skip('Insert at Negative Index', () => {
+    test('Insert at Negative Index', () => {
         const ll = LinkedList.fromArray(['a','b','c','d']);
         ll.insertAt(-1, 'e', 'f', 'g');
+        expect(ll.at(-3)).toBe('e');
         expect(ll.at(-5)).toBe('c');
     });
-    test.skip('Insert out of Bounds', () => {
-        const ll = LinkedList.fromArray(['a','b','c','d','h','i','j','k']);
-        expect(ll.insertAt(10, 'e', 'f', 'g')).toThrow(RangeError);
-        expect(ll.insertAt(-10, 'e', 'f', 'g')).toThrow(RangeError);
+    test('Insert at Negative End', () => {
+        const ll = LinkedList.fromArray(['a','b','c','d']);
+        ll.insertAt(-5, 'x', 'y', 'z');
+        expect(ll.at(-7)).toBe('x');
     });
-    test.skip('Remove Test', () => {
+    test('Insert out of Bounds', () => {
+        const ll = LinkedList.fromArray(['a','b','c','d','h','i','j','k']);
+        expect(() => ll.insertAt(9, 'e', 'f', 'g')).toThrow(RangeError);
+        expect(() => ll.insertAt(-10, 'e', 'f', 'g')).toThrow(RangeError);
+    });
+    test('Remove Test', () => {
         const ll = LinkedList.fromArray(['a','b','c','d','e','f','g','h']);
         ll.removeAt(4);
         expect(ll.at(4)).toBe('f');
         expect(ll.at(6)).toBe('h');
     });
-    test.skip('Remove at Negative Index', () => {
+    test('Remove at Negative Index', () => {
         const ll = LinkedList.fromArray(['a','b','c','d','e','f','g','h']);
         ll.removeAt(-2);
         expect(ll.at(-2)).toBe('f');
         expect(ll.at(-7)).toBe('a');
     });
-    test.skip('Remove out of Bounds', () => {
+    test('Remove out of Bounds', () => {
         const ll = LinkedList.fromArray(['a','b','c','d','h','i','j','k']);
-        expect(ll.removeAt(10)).toThrow(RangeError);
-        expect(ll.removeAt(-10)).toThrow(RangeError);
+        expect(() => ll.removeAt(8)).toThrow(RangeError);
+        expect(() => ll.removeAt(-9)).toThrow(RangeError);
     });
 });

@@ -40,7 +40,7 @@ class LinkedList {
 
     append(value) {
         // Insert a new node before tailGate
-        this.#tailGate.prev = new Node(value, null, this.#tailGate.prev);
+        this.#tailGate.prev = new Node(value, this.#tailGate, this.#tailGate.prev);
 
         // Update the node before the new node to reference it
         this.#tailGate.prev.prev.next = this.#tailGate.prev;
@@ -50,7 +50,7 @@ class LinkedList {
 
     prepend(value) {
         // Insert a new node after headGate
-        this.#headGate.next = new Node(value, this.#headGate.next);
+        this.#headGate.next = new Node(value, this.#headGate.next, this.#headGate);
 
         // Update the node after the new node to reference it
         this.#headGate.next.next.prev = this.#headGate.next;
@@ -58,11 +58,9 @@ class LinkedList {
         this.#size++;
     }
 
-    at(index) {
-        // Returns value at index position
-        if (index >= this.#size || -index > this.#size )
-            return undefined;
-
+    #nodeAt(index) {
+        // Returns node at index position
+        // Private method performs no bounds checks, so args should be validated first
         let current;
 
         if (index < 0) {
@@ -78,7 +76,15 @@ class LinkedList {
                 current = current.next;
             }
         }
-        return current.value;
+        return current;
+    }
+
+    at(index) {
+        // Returns value at index position
+        if (index >= this.#size || -index > this.#size )
+            return undefined;
+
+        return this.#nodeAt(index).value;
     }
 
     pop() {
@@ -92,12 +98,9 @@ class LinkedList {
         // Update headGate to reference the new head
         this.#headGate.next = this.#headGate.next.next;
 
-        // Remove the head node's reference to the popped node, if any
-        if (this.#headGate.next)
-            this.#headGate.next.prev = null;
-        // If empty, connect tailGate and headGate
-        else
-            this.#tailGate.prev = this.#headGate;
+        // Remove the new head's reference to the popped node
+        // if size is 1, tailGate.prev becomes headGate
+        this.#headGate.next.prev = this.#headGate;
 
         this.#size--;
 
@@ -115,12 +118,9 @@ class LinkedList {
         // Update tailGate to reference the new tail
         this.#tailGate.prev = this.#tailGate.prev.prev;
 
-        // Remove the head node's reference to the popped node, if any
-        if (this.#tailGate.prev)
-            this.#tailGate.prev.next = null;
-        // If empty, connect tailGate and headGate
-        else
-            this.#headGate.next = this.#tailGate;
+        // Remove the head node's reference to the popped node
+        // if size is 1, headGate.next becomes tailGate
+        this.#tailGate.prev.next = this.#tailGate;
 
         this.#size--;
 
@@ -151,6 +151,62 @@ class LinkedList {
                 return i;
         }
         return -1;
+    }
+
+    insertAt(index, ...values) {
+        // Inserts values such that the first value is placed at the given index
+        // If index is negative, the last value is placed at the given index
+        if (index > this.#size || -index > this.#size + 1)
+            throw new RangeError(`Invalid index '${index}' for list of size ${this.#size}`);
+        if (values.length === 0)
+            return;
+
+        let current;
+
+        // NOTE: different impl than #nodeAt(), so don't use it here
+        if (index < 0) {
+            current = this.#tailGate;
+
+            for (let i = 0; i > index; i--) {
+                current = current.prev;
+            }
+        } else {
+            current = this.#headGate;
+
+            for (let i = 0; i < index; i++) {
+                current = current.next;
+            }
+        }
+        // Insert new nodes after current node
+        for (const val of values) {
+
+            const node = new Node(val, current.next, current);
+
+            // Update node after new node to reference it
+            current.next.prev = node;
+
+            // Update previous node to reference new node
+            current.next = node;
+
+            // Advance to the next node
+            current = node;
+        }
+        this.#size += values.length;
+    }
+
+    removeAt(index) {
+        // Removes value at index position
+        if (index >= this.#size || -index > this.#size )
+            throw new RangeError(`Invalid index '${index}' for list of size ${this.#size}`);
+
+        const node = this.#nodeAt(index);
+
+        // Remove the node from references
+        const prev = node.prev;
+        node.prev.next = node.next;
+        node.next.prev = prev;
+
+        this.#size--;
     }
 
     toString() {
