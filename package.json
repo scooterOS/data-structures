@@ -1,0 +1,23 @@
+{
+  "name": "data-structures",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "jest"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/scooterOS/data-structures.git"
+  },
+  "author": "Peter Steinbach",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/scooterOS/data-structures/issues"
+  },
+  "homepage": "https://github.com/scooterOS/data-structures#readme",
+  "devDependencies": {
+    "@jest/globals": "^30.5.2",
+    "jest": "^30.5.2"
+  }
+}
