@@ -66,8 +66,8 @@ class HashMap {
     }
 
     set(key, value) {
-        const bucketIndex = Math.abs(hash(key)) % this.#capacity;
-        const bucket = this.#buckets[bucketIndex];
+        let bucketIndex = Math.abs(hash(key)) % this.#capacity;
+        let bucket = this.#buckets[bucketIndex];
         const match = bucket.matchFirst((entry) => entry.key === key);
 
         if (match) {
@@ -75,8 +75,14 @@ class HashMap {
             return;
         }
 
-        if (this.#resizeEnabled && this.#length + 1 > this.#capacity * this.#loadFactor)
+        if (this.#resizeEnabled && this.#length + 1 > this.#capacity * this.#loadFactor) {
             this.#expand();
+
+            // #expand() replaces #buckets, so the previously captured bucket
+            // now belongs to the old array. Recompute it after resizing.
+            bucketIndex = Math.abs(hash(key)) % this.#capacity;
+            bucket = this.#buckets[bucketIndex];
+        }
 
         bucket.append(new Entry(key, value));
         this.#length++;
@@ -174,6 +180,17 @@ class HashMap {
                 this.set(entry.key, entry.value);
             }
         }
+    }
+
+    toString() {
+        let strings = []
+
+        for (const bucket of this.#buckets) {
+            for (const entry of bucket) {
+                strings.push(`${entry.key}: ${entry.value}`);
+            }
+        }
+        return '{ ' + strings.join(', ') + ' }';
     }
 }
 

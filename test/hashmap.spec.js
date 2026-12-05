@@ -110,7 +110,7 @@ describe('Hash Map Tests', () => {
         const hm2 = new HashMap();
         hm2.extend(hm);
         expect(hm2.length()).toBe(4);
-        expect(hm2.get('b')).toBe(2);
+        expect(hm2.get('a')).toBe(1);
         expect(hm2.get('d')).toBe(4);
     });
     test('Copy Test', () => {
@@ -120,8 +120,8 @@ describe('Hash Map Tests', () => {
         hm.set('c', 3);
         hm.set('d', 4);
         const hm2 = hm.copy();
-        expect(hm.length()).toBe(4);
-        expect(hm.get('c')).toBe(3);
-        expect(hm.get('a')).toBe(1);
+        expect(hm2.length()).toBe(4);
+        expect(hm2.get('a')).toBe(1);
+        expect(hm2.get('d')).toBe(4);
     });
 });
