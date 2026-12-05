@@ -1,8 +1,8 @@
 const LinkedList = require("./linked-list");
-const { HashMap, hash } = require("./hashmap");
+const { HashMap } = require("./hashmap");
 
 const list = new LinkedList();
-/*
+
 // insert item at start
 list.prepend('left');
 
@@ -49,7 +49,7 @@ console.log(list.toArray()); // [i1, i3]
 // make linked list from array
 const list2 = LinkedList.fromArray(['a', 'b', 'c', 'd']);
 console.log(list2.toString()); // ( a ) <> ( b ) <> ( c ) <> ( d )
-*/
+
 
 
 // Hash Map
