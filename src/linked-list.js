@@ -26,6 +26,14 @@ class LinkedList {
         return ll;
     }
 
+    static from(iterable) {
+        const ll = new LinkedList();
+        for (const value of iterable) {
+            ll.append(value);
+        }
+        return ll;
+    }
+
     toArray() {
         let retArr = [];
         let current = this.#headGate;
@@ -218,6 +226,68 @@ class LinkedList {
         node.next.prev = prev;
 
         this.#size--;
+    }
+
+    matchFirst(fn) {
+        // Returns the value of the first element to return true from the given function
+        let current = this.#headGate;
+
+        for (let i = 0; i < this.#size; i++) {
+
+            current = current.next;
+
+            if (fn(current.value))
+                return current.value;
+        }
+        return undefined;
+    }
+
+    removeFirst(fn) {
+        // Removes first value that returns true from the given function
+        let current = this.#headGate;
+
+        for (let i = 0; i < this.#size; i++) {
+
+            current = current.next;
+
+            if (!fn(current.value))
+                continue;
+
+            // Remove the node from references
+            const prev = current.prev;
+            current.prev.next = current.next;
+            current.next.prev = prev;
+
+            this.#size--;
+
+            return true;
+        }
+        return false;
+    }
+
+    updateAt(index, value) {
+        // Updates value at index position
+        if (index >= this.#size || -index > this.#size )
+            throw new RangeError(`Invalid index '${index}' for list of size ${this.#size}`);
+
+        this.#nodeAt(index).value = value;
+    }
+
+    reduce(fn, initial) {
+        // Executes a reducer function on each element that accumulates the results into a single value
+        let acc = initial;
+        for (const value of this) {
+            acc = fn(acc, value);
+        }
+        return acc;
+    }
+
+    *[Symbol.iterator]() {
+        let current = this.#headGate;
+        for (let i = 0; i < this.#size; i++) {
+            current = current.next;
+            yield current.value;
+        }
     }
 
     toString() {
